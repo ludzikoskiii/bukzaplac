@@ -4,33 +4,38 @@ block title
   title Logowanie
 
 block content
-  form.container.column.justify-content-center.align-items-center.form-control-sm(method="post" action="/log")
-    .mb-3.col
-      label(for="InputEmail1") Adres e-mail
-      input#InputEmail1.form-control(
-        name="email"
-        aria-describedby="emailHelp"
-        type="email"
-        required
-      )
-      //- small#emailHelp.form-text.text-muted
+    .container
+      .row.justify-content-center.align-items-center
+          .col-6
+              form(method="post" action="/log")
+                    .mb-4.col.text-center
+                        h1 Zaloguj
+                    .mb-3.col
+                        label(for="InputEmail1") Adres e-mail
+                        input#InputEmail1.form-control(
+                            name="email"
+                            aria-describedby="emailHelp"
+                            type="email"
+                            required
+                        )
+                        //- small#emailHelp.form-text.text-muted
 
-    .mb-3.col
-      label(for="InputPassword1") Hasło
-      input#InputPassword1.form-control(
-        name="password"
-        type="password"
-        required
-      )
+                    .mb-3.col
+                        label(for="InputPassword1") Hasło
+                        input#InputPassword1.form-control(
+                            name="password"
+                            type="password"
+                            required
+                        )
 
-    .mb-3.form-check
-      input#Check1.form-check-input(name="remember" type="checkbox")
-      label.form-check-label(for="Check1") Zapamiętaj mnie
+                    .mb-3.form-check
+                        input#Check1.form-check-input(name="remember" type="checkbox")
+                        label.form-label(for="Check1") Zapamiętaj mnie
+                    .mb-3.col.text-center
+                        button.btn.btn-primary(type="submit") Zaloguj
 
-    button.btn.btn-primary(type="submit") Zaloguj
-
-    .mb-3.col.mt-3
-      p
-        | Kliknij 
-        a#registerLink(href="/register") tutaj
-        | , aby się zarejestrować.
+                    .mb-3.col.mt-3.text-center
+                        p
+                            | Kliknij 
+                            a#registerLink(href="/register") tutaj
+                            | , aby się zarejestrować.
