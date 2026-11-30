@@ -5,7 +5,7 @@ block title
 
 block content
   form.container.column.justify-content-center.align-items-center.form-control-sm(method="post" action="/log")
-    .form-group.col
+    .mb-3.col
       label(for="InputEmail1") Adres e-mail
       input#InputEmail1.form-control(
         name="email"
@@ -15,7 +15,7 @@ block content
       )
       //- small#emailHelp.form-text.text-muted
 
-    .form-group.col
+    .mb-3.col
       label(for="InputPassword1") Hasło
       input#InputPassword1.form-control(
         name="password"
@@ -23,13 +23,13 @@ block content
         required
       )
 
-    .form-group.form-check
+    .mb-3.form-check
       input#Check1.form-check-input(name="remember" type="checkbox")
       label.form-check-label(for="Check1") Zapamiętaj mnie
 
     button.btn.btn-primary(type="submit") Zaloguj
 
-    .form-group.col.mt-3
+    .mb-3.col.mt-3
       p
         | Kliknij 
         a#registerLink(href="/register") tutaj
