@@ -10,7 +10,6 @@ block content
             .mb-2
               h1.text-center Zarejestruj się
               form(method="POST" action="/register")
-                    .mb-4.col.text-center
                     .mb-3.col
                         label.form-label(for="InputEmail1") Adres e-mail
                         input#InputEmail1.form-control(
@@ -26,6 +25,13 @@ block content
                         label.form-label(for="InputPassword1") Hasło
                         input#InputPassword1.form-control(
                             name="password"
+                            type="password"
+                            required
+                        )
+                    .mb-3.col
+                        label.form-label(for="InputPasswordRRepeat") Powtórz hasło
+                        input#InputPasswordRRepeat.form-control(
+                            name="passwordRepeat"
                             type="password"
                             required
                         )

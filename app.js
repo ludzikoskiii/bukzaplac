@@ -50,18 +50,22 @@ app.get('/register', (req, res) => {
 
 app.post('/log', (req, res) => {
   const { email, password } = req.body;
+  res.redirect( '/main');
 });
 
 app.post('/register', async (req, res) => {
-  const { email, password } = req.body;
+  const { email, password, passwordRepeat } = req.body;
 
    //VALIDATION
 
-  if(!email || !password) {
+  if(!email || !password || !passwordRepeat ) {
   res.status(400).send('Email or password are required');
   return;
 }
- 
+  if(password !== passwordRepeat) {
+    res.status(400).send('Passwords do not match');
+    return;
+  }
   //HASHING
 
   try{
