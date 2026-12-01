@@ -5,13 +5,13 @@ block title
 
 block content
     .container
-      .row.min-vh-80.justify-content-center.align-items-center
+      .row.min-vh-100.justify-content-center.align-items-center
           .col-6
               form(method="POST" action="/log")
                     .mb-4.col.text-center
                         h1 Zaloguj
                     .mb-3.col
-                        label(for="InputEmail1") Adres e-mail
+                        label.form-label(for="InputEmail1") Adres e-mail
                         input#InputEmail1.form-control(
                             name="email"
                             aria-describedby="emailHelp"
@@ -21,7 +21,7 @@ block content
                         //- small#emailHelp.form-text.text-muted
 
                     .mb-3.col
-                        label(for="InputPassword1") Hasło
+                        label.form-label(for="InputPassword1") Hasło
                         input#InputPassword1.form-control(
                             name="password"
                             type="password"
