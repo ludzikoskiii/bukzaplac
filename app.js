@@ -1,8 +1,9 @@
 const express = require('express');
+const bcrypt = require('bcrypt');
+
 const app = express()
 const port = 3000
 const path = require('path');
-
 //USE
 
 app.use(express.urlencoded({ extended: false }));
@@ -49,12 +50,30 @@ app.get('/register', (req, res) => {
 
 app.post('/log', (req, res) => {
   const { email, password } = req.body;
-  res.redirect('/main');
 });
 
-app.post('/register', (req, res) => {
+app.post('/register', async (req, res) => {
   const { email, password } = req.body;
-  res.redirect('/main');
+
+   //VALIDATION
+
+  if(!email || !password) {
+  res.status(400).send('Email or password are required');
+  return;
+}
+ 
+  //HASHING
+
+  try{
+  const salt = await bcrypt.genSalt(10);
+  const hash = await bcrypt.hash(password, salt);
+  //TRY/CATCH
+  res.redirect( '/main');
+} catch(err) {
+  res.status(500).send('Server error');
+}
+
+
 });
 
 //LISTEN
