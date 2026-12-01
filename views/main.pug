@@ -1,8 +1,20 @@
 extends app-layout
+
 block page
-    h1 Witaj!
-    a.btn.btn-outline-primary(href="/register") Zarejestruj się
-    a.btn.btn-outline-secondary(href="/log") Zaloguj się
-    a.btn.btn-outline-secondary(href="/settings") Ustawienia
-    a.btn.btn-outline-secondary(href="/charts") Wykresy
-    a.btn.btn-outline-secondary(href="/coupons") Kupony
+      .d-flex.flex-column.min-vh-100
+            .card.flex-grow-1.mb-1
+                 h5.card-title Wykres
+                 p.card-text
+                 | Tu będzie wykres 
+                 .row 
+                    .col-md-4
+                        | ROI
+                    .col-md-4
+                        | YIELD
+                    .col-md-4
+                        | Valuebet
+            .card.flex-grow-1.mt-2
+                 h5.card-title Uzytkownik
+                 p.card-text
+                 | Tu będą informacje o użytkowniku 
+            btn.btn.btn-primary.position-fixed.bottom-0.end-0(href="/register") +       
