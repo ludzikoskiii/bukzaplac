@@ -1,4 +1,40 @@
 extends layout
 
 block title
-        title Register
+  title Rejestracja
+
+block content
+    .container
+      .row.min-vh-100.justify-content-center.align-items-center
+          .col-6.card.p-4.border-primary
+            .mb-2
+              h1.text-center Zarejestruj się
+              form(method="POST" action="/register")
+                    .mb-4.col.text-center
+                    .mb-3.col
+                        label.form-label(for="InputEmail1") Adres e-mail
+                        input#InputEmail1.form-control(
+                            name="email"
+                            aria-describedby="emailHelp"
+                            type="email"
+                            required
+                        )
+                        small#emailHelp.form-text.text-muted
+                            | Nie udostępniamy Twojego adresu e-mail nikomu.
+                        
+                    .mb-3.col
+                        label.form-label(for="InputPassword1") Hasło
+                        input#InputPassword1.form-control(
+                            name="password"
+                            type="password"
+                            required
+                        )
+
+                    .mb-3.col.text-center
+                        button.btn.btn-primary(type="submit") Zarejestruj
+
+                    .mb-3.col.mt-3.text-center
+                        p
+                            | Kliknij 
+                            a#logLink(href="/log") tutaj
+                            | , aby się zalogować.

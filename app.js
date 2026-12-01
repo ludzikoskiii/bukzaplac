@@ -3,6 +3,7 @@ const app = express()
 const port = 3000
 const path = require('path');
 
+//USE
 
 app.use(express.urlencoded({ extended: false }));
 app.set('view engine', 'pug');
@@ -14,6 +15,8 @@ app.use((req, res, next) => {
   res.locals.currentPath = req.path;
   next();
 });
+
+//GET
 
 app.get('/', (req, res) => {
   res.render('index', { title: 'Express' });
@@ -39,10 +42,22 @@ app.get('/main', (req, res) => {
   res.render('main', { title: 'Express' });
 });
 
+app.get('/register', (req, res) => {
+  res.render('register', { title: 'Express' });
+});
+//POST
+
 app.post('/log', (req, res) => {
   const { email, password } = req.body;
   res.redirect('/main');
 });
+
+app.post('/register', (req, res) => {
+  const { email, password } = req.body;
+  res.redirect('/main');
+});
+
+//LISTEN
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
