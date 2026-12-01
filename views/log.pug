@@ -5,9 +5,9 @@ block title
 
 block content
     .container
-      .row.min-vh-100.justify-content-center.align-items-center
+      .row.min-vh-80.justify-content-center.align-items-center
           .col-6
-              form(method="post" action="/log")
+              form(method="POST" action="/log")
                     .mb-4.col.text-center
                         h1 Zaloguj
                     .mb-3.col
@@ -38,5 +38,5 @@ block content
                     .mb-3.col.mt-3.text-center
                         p
                             | Kliknij 
-                            a#registerLink(href="/register") tutaj
-                            | , aby się zarejestrować.
+                            a#logLink(href="/log") tutaj
+                            | , aby się zalogować.
